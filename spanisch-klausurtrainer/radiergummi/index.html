@@ -1,0 +1,38 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radiergummi-Banderole · Spanisch</title>
+<style>@page{size:A4;margin:12mm}*{box-sizing:border-box}body{font:15px system-ui;color:#242133;margin:20px}label{display:inline-block;margin:0 12px 10px 0}input{width:64px}button{padding:5px 12px}#wrap{width:var(--l);outline:1px solid #444;margin:8mm 0 2mm;--violet:#605276}.face{height:var(--w);position:relative;overflow:hidden;background:#fff9e8}.edge{height:var(--d);display:grid;place-items:center}.fold{border-top:.25mm dashed #888}.brand{text-align:center;background:var(--violet);color:#fff9e8;font:bold 1.65mm Arial;padding:.65mm .2mm;white-space:nowrap}.logo{position:absolute;inset:3mm 0 0;display:grid;place-items:center;font:bold calc(var(--w)*.4) Arial;letter-spacing:-.03em;color:var(--violet)}.logo:before{content:"";position:absolute;left:1.6mm;top:50%;width:calc(var(--w)*.32);aspect-ratio:1;border:1mm double var(--violet);transform:translateY(-50%) rotate(45deg);border-bottom-color:#b34e4c;border-left-color:#b34e4c}.back{display:grid;align-content:center;padding:.3mm .65mm;font:calc(var(--w)*.086) / 1.07 "Arial Narrow",Arial,sans-serif}.back table{border-collapse:collapse;width:100%;table-layout:auto;white-space:nowrap}.back th,.back td{padding:0 .2mm;text-align:left}.back p{margin:0}.edge{font:calc(var(--d)*.23) / 1.05 Arial,sans-serif;align-content:center;text-align:center;padding:0 .5mm}.tab{height:4mm;text-align:center;font:2mm Arial;color:#444;padding-top:.7mm}.measure{width:20mm;border-top:1px solid;text-align:center;font-size:10px;margin-top:8mm}@media print{body{margin:0}.controls{display:none}#wrap{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style>
+<div class="controls"><h1>Radiergummi-Banderole</h1><p>Miss die beklebte Länge entlang des Radiergummis, die Breite der großen Fläche und die Dicke. Die Startwerte sind Beispielmaße.</p>
+<label>Länge (mm) <input id="l" type="number" min="25" max="120" value="44"></label><label>Breite (mm) <input id="w" type="number" min="9" max="60" value="18"></label><label>Dicke (mm) <input id="d" type="number" min="3" max="30" value="8"></label><button onclick="print()">Drucken</button><p>Mit 100 % und ohne Kopf- und Fußzeilen drucken. Außen ausschneiden, an den gestrichelten Linien falten und die Lasche innen an der gegenüberliegenden Kante festkleben.</p></div>
+<div id="wrap">
+<div class="face"><div class="brand">GOMMA PER CARTA E PELLICOLA</div><div class="logo">osama<sup style="position:absolute;top:24%;right:5%;font-size:30%">®</sup></div></div>
+<div class="edge fold" lang="es"><strong>Punkt 4 · Regelmäßige Endungen</strong><span>-ar: o/as/a/amos/áis/an · -er: o/es/e/emos/éis/en<br>-ir: o/es/e/imos/ís/en</span></div>
+<div class="face back fold" lang="es"><table><thead><tr><th>5</th><th>yo</th><th>tú</th><th>él</th><th>nos.</th><th>vos.</th><th>ellos</th></tr></thead><tbody>
+<tr><th>saber</th><td>sé</td><td>sabes</td><td>sabe</td><td>sabemos</td><td>sabéis</td><td>saben</td></tr>
+<tr><th>hacer</th><td>hago</td><td>haces</td><td>hace</td><td>hacemos</td><td>hacéis</td><td>hacen</td></tr>
+<tr><th>ver</th><td>veo</td><td>ves</td><td>ve</td><td>vemos</td><td>veis</td><td>ven</td></tr>
+<tr><th>tener</th><td>tengo</td><td>tienes</td><td>tiene</td><td>tenemos</td><td>tenéis</td><td>tienen</td></tr>
+<tr><th>poder</th><td>puedo</td><td>puedes</td><td>puede</td><td>podemos</td><td>podéis</td><td>pueden</td></tr>
+<tr><th>querer</th><td>quiero</td><td>quieres</td><td>quiere</td><td>queremos</td><td>queréis</td><td>quieren</td></tr>
+</tbody></table></div>
+<div class="edge fold" lang="es"><strong>ir · voy/vas/va/vamos/vais/van</strong><span>a + el = al · al cine / a la piscina<br>tener que + Infinitiv</span></div>
+<div class="tab fold">Klebelasche</div></div><div class="measure">20 mm</div>
+<script>
+const wrap=document.getElementById("wrap");
+const back=wrap.querySelector(".back");
+const table=back.querySelector("table");
+function size(){
+for(const key of ["l","w","d"]){
+ const input=document.getElementById(key);
+ const value=input.valueAsNumber;
+ const fallback=Number(input.defaultValue);
+ const bounded=Number.isFinite(value)?Math.min(Number(input.max),Math.max(Number(input.min),value)):fallback;
+ wrap.style.setProperty("--"+key,bounded+"mm");
+}
+back.style.fontSize="";
+let font=parseFloat(getComputedStyle(back).fontSize);
+while((table.scrollWidth>back.clientWidth-4 || table.offsetHeight>back.clientHeight-3) && font>2){
+ font-=.15;
+ back.style.fontSize=font+"px";
+}
+}
+document.querySelectorAll("input").forEach(input=>input.addEventListener("input",size));window.addEventListener("beforeprint",size);size();
+</script></html>
