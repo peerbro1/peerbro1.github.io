@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanisch · Klausurtrainer für Klasse 8</title>
+<style>
+:root{color-scheme:light;--ink:#172a27;--muted:#4e625d;--green:#006451;--line:#cbd9d2;--paper:#f5f7ef;--pass:#e6f4ec;--review:#fff1df}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+main{width:min(920px,100%);margin:auto;padding:clamp(18px,4vw,48px)}
+header{border-top:5px solid var(--green);padding-top:16px}
+h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1.04;letter-spacing:-.055em;margin:8px 0 14px}
+h2{font-size:clamp(1.3rem,4vw,2rem);line-height:1.15;margin:0 0 12px}
+p{margin:0 0 14px}
+small,.muted{color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px;margin:22px 0 14px}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:white;color:var(--ink);text-align:left}
+button[aria-current="true"],button.primary{color:white;background:var(--green);border-color:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+button:hover:enabled:not(.primary):not([aria-current="true"]){background:#e8f0ea}
+:focus-visible{outline:3px solid #975419;outline-offset:3px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(14px,4vw,30px);box-shadow:0 6px 16px #173a2310}
+details{margin:0 0 20px;background:#eef4ee;border-radius:8px;padding:10px 12px}
+summary{cursor:pointer;font-weight:650}
+#reference{margin:8px 0 0;white-space:pre-line}
+#counter{font-size:.875rem;font-weight:700;color:var(--green);margin:14px 0 5px}
+#prompt{font-size:1.14rem;margin:0 0 12px}
+#audio-controls{margin:0 0 12px}
+#audio-fallback{margin-top:8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+label.option{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:7px;padding:10px 12px;margin:0 0 7px;cursor:pointer}
+input[type=radio]{accent-color:var(--green);margin:0}
+input[type=text],textarea{display:block;width:100%;border:1px solid #718982;border-radius:7px;padding:9px;color:var(--ink);background:#fff;margin:3px 0 10px}
+textarea{min-height:84px;resize:vertical}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#feedback{margin-top:16px;padding:12px 14px;border-radius:8px;background:var(--review)}
+#feedback[data-correct="true"]{background:var(--pass)}
+#feedback p{margin:4px 0 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>Spanisch · Klasse 8</small>
+<h1>Klausurtraining</h1>
+<p>Starte mit Tagen, Zahlen und Uhrzeiten. Übe danach die Verben und die kurzen Satzmuster.</p>
+<p class="muted">Tipp fürs Tippen: Fragezeichen, Akzente und Großschreibung zählen bei der automatischen Prüfung nicht. In der Lösung siehst du die richtige Schreibweise.</p>
+</header>
+<nav id="topics" aria-label="Übungsblöcke"></nav>
+<section class="card" aria-labelledby="title">
+<h2 id="title"></h2>
+<p id="rule"></p>
+<details id="notes"><summary>Spickzettel aufklappen</summary><p id="reference"></p></details>
+<p id="counter"></p>
+<p id="prompt" tabindex="-1"></p>
+<div id="audio-controls" hidden>
+<button type="button" id="listen">Auf Spanisch anhören</button>
+<details id="audio-fallback"><summary>Vorlesetext anzeigen</summary><p id="transcript" lang="es"></p></details>
+</div>
+<form id="answer-form">
+<fieldset id="answer"></fieldset>
+<div class="actions">
+<button class="primary" id="check" type="submit">Prüfen</button>
+<button type="button" id="show">Lösung ansehen</button>
+</div>
+</form>
+<div id="feedback" aria-live="polite" hidden>
+<strong id="result"></strong>
+<p id="solution"></p>
+<p id="reason"></p>
+</div>
+<div class="actions">
+<button id="next" class="primary" type="button" hidden>Weiter</button>
+<button id="retry" type="button" hidden>Block wiederholen</button>
+</div>
+</section>
+<noscript><p>Aktiviere JavaScript, um die Übungen zu starten.</p></noscript>
+</main>
+<script>
+"use strict";
+const modules = [
+  {
+    "title": "Tage, Zahlen und Uhrzeiten",
+    "rule": "Wochentage lernst du als feste Wörter. Uhrzeiten haben drei Muster: Es la una (es ist eins), Son las dos (es ist zwei), a la una / a las dos (um eins / um zwei).",
+    "reference": "lunes · martes · miércoles · jueves · viernes · sábado · domingo\n10 diez · 20 veinte · 30 treinta · 40 cuarenta · 50 cincuenta · 60 sesenta · 70 setenta · 80 ochenta · 90 noventa · 100 cien\n0 cero · 1 uno · 2 dos · 3 tres · 4 cuatro · 5 cinco · 6 seis · 7 siete · 8 ocho · 9 nueve\n11 once · 12 doce · 13 trece · 14 catorce · 15 quince · 16 dieciséis · 17 diecisiete · 18 dieciocho · 19 diecinueve\nAb 31: Zehner + y + Einer. 21–29 werden zusammengeschrieben, z. B. veintidós.",
+    "items": [
+      [
+        "Welcher Wochentag ist Montag?",
+        "lunes",
+        "lunes ist Montag. el lunes heißt am Montag.",
+        "jueves|martes"
+      ],
+      [
+        "Schreib „Mittwoch“ auf Spanisch.",
+        "miércoles",
+        "miércoles liegt zwischen martes und jueves."
+      ],
+      [
+        "Schreib „Samstag“ auf Spanisch.",
+        "sábado",
+        "sábado ist Samstag. domingo ist Sonntag."
+      ],
+      [
+        "Welche Zahl ist die 22?",
+        "veintidós",
+        "Die Zahlen von 21 bis 29 schreibt man zusammen. 22 ist veintidós.",
+        "veinte y dos|treinta y dos"
+      ],
+      [
+        "Schreib die 37 auf Spanisch.",
+        "treinta y siete",
+        "37 ist dreißig und sieben: treinta + y + siete."
+      ],
+      [
+        "Schreib die 100 auf Spanisch.",
+        "cien",
+        "Für genau 100 sagst du cien."
+      ],
+      [
+        "Welche Uhrzeit bedeutet „Son las ocho y media“?",
+        "8:30",
+        "ocho heißt acht, y media heißt und eine halbe Stunde.",
+        "8:15|7:30"
+      ],
+      [
+        "Ergänze „Es ist ein Uhr“: ___ una.",
+        "Es la",
+        "Bei ein Uhr steht es la im Singular. Bei zwei Uhr und später steht son las."
+      ],
+      [
+        "Ergänze „Ich esse um ein Uhr“: Como ___ una.",
+        "a la",
+        "a la una heißt um ein Uhr. Bei zwei Uhr wäre es a las dos."
+      ],
+      [
+        "Ergänze „um fünf“: ___ cinco.",
+        "a las",
+        "Für „um“ nutzt du a. Bei fünf steht der Artikel las."
+      ],
+      [
+        "Wie sagst du 7:45 mit menos?",
+        "Son las ocho menos cuarto",
+        "Für 7:45 gehst du zur nächsten vollen Stunde und ziehst 15 Minuten ab.",
+        "Son las siete y cuarto|Son las siete y media"
+      ],
+      [
+        "Ergänze „von vier bis sechs“: ___ cuatro ___ seis.",
+        "de las / a las",
+        "Die Zeitspanne lautet de las cuatro a las seis. Der Schrägstrich trennt nur die beiden Lücken."
+      ],
+      [
+        "Welcher Satz heißt „Am Freitag tanze ich um sechs“?",
+        "El viernes bailo a las seis.",
+        "el viernes nennt den Tag, bailo das Hobby und a las seis den Zeitpunkt.",
+        "El jueves bailo a las seis.|El viernes canto a las seis."
+      ]
+    ]
+  },
+  {
+    "title": "Verben und Ziele",
+    "rule": "Such zuerst die Person. Bei yo endet das Verb oft auf -o. Bei tú endet es bei -ar auf -as und bei -er/-ir auf -es. ir bedeutet gehen oder fahren.",
+    "reference": "Personenfolge: yo · tú · él/ella · nosotros · vosotros · ellos\nhablar: hablo, hablas, habla, hablamos, habláis, hablan\ncomer: como, comes, come, comemos, coméis, comen\nvivir: vivo, vives, vive, vivimos, vivís, viven\nir: voy, vas, va, vamos, vais, van\nsaber: sé, sabes, sabe, sabemos, sabéis, saben\nhacer: hago, haces, hace, hacemos, hacéis, hacen\nver: veo, ves, ve, vemos, veis, ven\ntener: tengo, tienes, tiene, tenemos, tenéis, tienen",
+    "items": [
+      [
+        "Setze bailar ein: Los lunes yo ___ a las cinco.",
+        "bailo",
+        "Streich -ar und häng für yo ein -o an. Los lunes heißt montags."
+      ],
+      [
+        "Setze comer ein: ¿A qué hora ___ tú?",
+        "comes",
+        "comer ist ein -er-Verb. Für tú kommt -es an den Stamm com-."
+      ],
+      [
+        "Setze vivir ein: Nosotros ___ en Hamburgo.",
+        "vivimos",
+        "Bei -ir-Verben bekommt nosotros die Endung -imos."
+      ],
+      [
+        "Setze ir ein: Yo ___ a la piscina.",
+        "voy",
+        "ir ist unregelmäßig. Die yo-Form heißt voy."
+      ],
+      [
+        "Ergänze „Wir gehen ins Kino“: Vamos ___ cine.",
+        "al",
+        "cine steht mit el. a + el wird zu al."
+      ],
+      [
+        "Ergänze „Sie geht zur Schwimmhalle“: Ella va ___ piscina.",
+        "a la",
+        "piscina steht mit la. a und la bleiben zwei Wörter."
+      ],
+      [
+        "Setze saber ein: Yo ___ nadar.",
+        "sé",
+        "sé ist die yo-Form von saber. sé nadar heißt „Ich kann schwimmen“ im Sinn einer erlernten Fähigkeit."
+      ],
+      [
+        "Setze hacer ein: Yo ___ deporte.",
+        "hago",
+        "Die yo-Form von hacer ist hago. hacer deporte heißt Sport treiben."
+      ],
+      [
+        "Setze ver ein: Yo ___ una película.",
+        "veo",
+        "Die yo-Form von ver ist veo. una película ist ein Film."
+      ],
+      [
+        "Setze tener ein: Ella ___ un perro.",
+        "tiene",
+        "Bei ella ändert sich der Stamm von tener zu tien-. Die Form heißt tiene."
+      ],
+      [
+        "Setze hacer ein: ¿Qué ___ vosotros el sábado?",
+        "hacéis",
+        "Für vosotros lautet die Form hacéis."
+      ]
+    ]
+  },
+  {
+    "title": "Können, wollen, müssen",
+    "rule": "Mit Modalverben änderst du das erste Verb. Die Tätigkeit bleibt im Infinitiv. Tengo que estudiar bedeutet „Ich muss lernen“. porque verbindet mit einem Grund.",
+    "reference": "poder: puedo, puedes, puede, podemos, podéis, pueden\nquerer: quiero, quieres, quiere, queremos, queréis, quieren\ntener que: tengo que, tienes que, tiene que, tenemos que, tenéis que, tienen que\nVorschlag: ¿Quieres ir al cine? · Zusage: Sí, quiero ir. · Absage: No puedo ir porque tengo que estudiar.",
+    "items": [
+      [
+        "Ergänze „Ich kann kommen“: ___ venir.",
+        "puedo",
+        "Die yo-Form von poder ist puedo. venir bleibt im Infinitiv."
+      ],
+      [
+        "Ergänze „Willst du tanzen?“: ¿___ bailar?",
+        "quieres",
+        "quieres ist die tú-Form. Der Stamm wechselt hier zu quier-."
+      ],
+      [
+        "Ergänze „Wir können schwimmen“: Nosotros ___ nadar.",
+        "podemos",
+        "Bei nosotros bleibt der Stamm pod-. nadar bleibt unverändert."
+      ],
+      [
+        "Ergänze „Wir wollen gehen“: Nosotros ___ ir.",
+        "queremos",
+        "Bei nosotros bleibt quer-. Die Endung ist -emos."
+      ],
+      [
+        "Ergänze „Ich muss lernen“: ___ estudiar.",
+        "tengo que",
+        "Für „müssen“ brauchst du die tener-Form und das Wort que."
+      ],
+      [
+        "Ergänze „Er muss arbeiten“: Él ___ trabajar.",
+        "tiene que",
+        "Für él nimmst du tiene que und danach den Infinitiv trabajar."
+      ],
+      [
+        "Ergänze „Ich kann nicht, weil ich lernen muss“: No puedo ___ tengo que estudiar.",
+        "porque",
+        "porque heißt „weil“ und wird als ein Wort geschrieben."
+      ],
+      [
+        "Welcher vollständige Satz ist ein Vorschlag fürs Kino?",
+        "¿Quieres ir al cine?",
+        "Quieres ir fragt „Willst du gehen?“. a + el cine wird zu al cine.",
+        "¿Quiero ir al cine?|¿Quieres vas al cine?"
+      ],
+      [
+        "Welche vollständige Antwort nimmt den Kinovorschlag an?",
+        "Sí, quiero ir al cine.",
+        "Nach sí sagst du, was du machen möchtest. quiero gehört zu yo.",
+        "No, no puedo ir al cine.|Sí, quieres ir al cine."
+      ],
+      [
+        "Welche Antwort lehnt mit einer Begründung ab?",
+        "No puedo ir porque tengo que estudiar.",
+        "Mit No puedo ir sagst du ab. Nach porque folgt der Grund, hier tengo que estudiar.",
+        "No puedo ir porque tengo estudiar.|Sí, quiero ir al cine porque tengo tiempo."
+      ]
+    ]
+  },
+  {
+    "title": "Lesen, Hören und Schreiben",
+    "rule": "Such beim Lesen und Hören zuerst Tag, Uhrzeit und Tätigkeit. Bei einer Sprachmittlung gibst du die Infos weiter, die der Empfänger braucht. Fürs Schreiben helfen dir kurze Satzmuster.",
+    "reference": "¿Cuándo? = Wann? · ¿A qué hora? = Um wie viel Uhr? · ¿Dónde? = Wo? · ¿Por qué? = Warum? · porque = weil",
+    "items": [
+      [
+        "Lies: El jueves juego al tenis a las cinco. El sábado voy al cine. An welchem Tag spielt die Person Tennis?",
+        "Donnerstag",
+        "el jueves heißt am Donnerstag. Im selben Satz steht juego al tenis.",
+        "Samstag|Freitag"
+      ],
+      [
+        "Lies: Lucía no puede ir al parque porque tiene que estudiar. Warum kann Lucía nicht in den Park?",
+        "Sie muss lernen.",
+        "Der Grund steht nach porque. tiene que estudiar heißt „sie muss lernen“.",
+        "Sie muss arbeiten.|Sie will ins Kino."
+      ],
+      [
+        "Hör zu. An welchem Tag treffen sich die beiden?",
+        "Dienstag",
+        "El martes heißt am Dienstag. Der Wochentag kommt ganz am Anfang.",
+        "Donnerstag|Mittwoch",
+        "El martes vamos al cine a las seis."
+      ],
+      [
+        "Hör zu. Wann beginnt das Training?",
+        "4 Uhr",
+        "de las cuatro a las seis heißt „von vier bis sechs“. Nach de las steht der Beginn.",
+        "6 Uhr|5 Uhr",
+        "El entrenamiento es de las cuatro a las seis."
+      ],
+      [
+        "Hör zu. Was muss die Person am Freitag machen?",
+        "Lernen",
+        "tengo que estudiar heißt „ich muss lernen“. El viernes gibt den Tag an.",
+        "Arbeiten|Trainieren",
+        "El viernes no puedo nadar porque tengo que estudiar."
+      ],
+      [
+        "Schreiben. Frag auf Spanisch mit einem ganzen Satz, ob die andere Person am Samstag um fünf in den Park gehen möchte.",
+        "¿Quieres ir al parque el sábado a las cinco?",
+        "Prüfe vier Bausteine: ¿Quieres ir …?, al parque, el sábado, a las cinco. El sábado darf auch am Anfang stehen.",
+        "",
+        "",
+        "self"
+      ],
+      [
+        "Schreiben. Lehne den Vorschlag ab und begründe, dass du Hausaufgaben machen musst.",
+        "No puedo ir porque tengo que hacer los deberes.",
+        "No puedo ir ist die Absage. porque leitet die Begründung ein. Nach tengo que bleibt hacer im Infinitiv.",
+        "",
+        "",
+        "self"
+      ],
+      [
+        "Sprachmittlung. Gib auf Deutsch weiter, wann und wo das Treffen ist: Nos vemos el domingo a las cuatro en el parque. Trae una botella de agua.",
+        "Wir treffen uns am Sonntag um vier Uhr im Park.",
+        "Sonntag, vier Uhr und Park sind die drei gefragten Infos. La botella de agua ist die Wasserflasche.",
+        "",
+        "",
+        "self"
+      ]
+    ]
+  }
+];
+const get = id => document.getElementById(id);
+const state = modules.map(() => ({index:0, answers:[]}));
+let active = 0;
+const buttons = modules.map((module, index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = module.title;
+  button.addEventListener("click", () => select(index));
+  get("topics").append(button);
+  return button;
+});
+const normalize = value => value.toLocaleLowerCase("es").normalize("NFD")
+  .replace(/(n)\u0303/g, "ñ")
+  .replace(/\p{M}/gu, "")
+  .replace(/[¿?¡!.,;:`´’']/g, "")
+  .replace(/\//g, " ").trim().replace(/\s+/g, " ");
+function stopAudio() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+function select(index) {
+  stopAudio();
+  active = index;
+  get("notes").open = false;
+  render(true);
+}
+function reveal(answer, shown) {
+  const practice = state[active];
+  if (practice.answers[practice.index]) return;
+  const [, solution, , , , mode] = modules[active].items[practice.index];
+  practice.answers[practice.index] = {
+    value:answer,
+    outcome: shown ? "shown" : mode === "self" ? "self" : normalize(answer) === normalize(solution) ? "correct" : "incorrect"
+  };
+  showFeedback();
+  get("next").focus();
+}
+function showFeedback() {
+  const practice = state[active];
+  const entry = practice.answers[practice.index];
+  const [, solution, reason, , audio] = modules[active].items[practice.index];
+  get("feedback").hidden = !entry;
+  get("next").hidden = !entry;
+  get("check").disabled = !!entry;
+  get("show").disabled = !!entry;
+  get("answer").disabled = !!entry;
+  if (!entry) return;
+  const labels = {correct:"Richtig!", incorrect:"Schau dir das Muster an", shown:"Lösung", self:"Vergleiche mit dem Muster"};
+  get("feedback").dataset.correct = entry.outcome === "correct";
+  get("result").textContent = labels[entry.outcome];
+  get("solution").textContent = audio ? solution + " · Hörtext: " + audio : solution;
+  get("reason").textContent = reason;
+  get("next").textContent = practice.index + 1 === modules[active].items.length ? "Ergebnis ansehen" : "Weiter";
+}
+function render(moveFocus) {
+  const module = modules[active];
+  const practice = state[active];
+  const item = module.items[practice.index];
+  buttons.forEach((button, index) => {
+    button.setAttribute("aria-current", index === active ? "true" : "false");
+    button.textContent = modules[index].title + (state[index].index === modules[index].items.length ? " ✓" : "");
+  });
+  get("title").textContent = module.title;
+  get("rule").textContent = module.rule;
+  get("reference").textContent = module.reference;
+  get("answer").replaceChildren();
+  get("feedback").hidden = true;
+  get("next").hidden = true;
+  get("audio-controls").hidden = true;
+  get("audio-fallback").open = false;
+  get("answer-form").hidden = !item;
+  get("retry").hidden = !!item;
+  if (!item) {
+    const auto = practice.answers.filter(entry => entry.outcome === "correct" || entry.outcome === "incorrect");
+    const correct = auto.filter(entry => entry.outcome === "correct").length;
+    const shown = practice.answers.filter(entry => entry.outcome === "shown").length;
+    const self = practice.answers.filter(entry => entry.outcome === "self").length;
+    get("counter").textContent = "Block abgeschlossen";
+    get("prompt").textContent = (auto.length ? correct + " von " + auto.length + " automatisch geprüften Antworten richtig. " : "") +
+      (self ? self + " im Selbstcheck bearbeitet. " : "") + (shown ? shown + " Lösungen direkt angesehen." : "");
+    if (active < modules.length - 1) {
+      get("next").textContent = "Nächster Block";
+      get("next").hidden = false;
+    }
+  } else {
+    const [prompt, solution, , alternatives, audio, mode] = item;
+    const entry = practice.answers[practice.index];
+    get("counter").textContent = "Aufgabe " + (practice.index + 1) + " von " + module.items.length;
+    get("prompt").textContent = prompt;
+    get("check").textContent = mode === "self" ? "Mit Muster vergleichen" : "Prüfen";
+    if (audio) {
+      get("audio-controls").hidden = false;
+      get("transcript").textContent = audio;
+      get("listen").hidden = !("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
+    }
+    if (alternatives) {
+      const options = alternatives.split("|");
+      options.splice((practice.index + active) % (options.length + 1), 0, solution);
+      options.forEach(option => {
+        const label = document.createElement("label");
+        label.className = "option";
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "response";
+        input.value = option;
+        input.required = true;
+        input.checked = entry?.value === option;
+        label.append(input, document.createTextNode(option));
+        get("answer").append(label);
+      });
+    } else {
+      const input = document.createElement(mode === "self" ? "textarea" : "input");
+      input.name = "response";
+      input.id = "response";
+      input.required = true;
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.value = entry?.value ?? "";
+      const label = document.createElement("label");
+      label.htmlFor = "response";
+      label.textContent = "Deine Antwort";
+      get("answer").append(label, input);
+    }
+    showFeedback();
+  }
+  if (moveFocus) get("prompt").focus();
+}
+get("answer-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const answer = new FormData(event.currentTarget).get("response");
+  if (typeof answer === "string" && answer.trim()) reveal(answer, false);
+});
+get("show").addEventListener("click", () => reveal("", true));
+get("next").addEventListener("click", () => {
+  stopAudio();
+  const practice = state[active];
+  if (practice.index === modules[active].items.length) {
+    select(active + 1);
+    return;
+  }
+  practice.index += 1;
+  render(true);
+});
+get("retry").addEventListener("click", () => {
+  state[active] = {index:0, answers:[]};
+  render(true);
+});
+get("listen").addEventListener("click", () => {
+  stopAudio();
+  const utterance = new SpeechSynthesisUtterance(get("transcript").textContent);
+  utterance.lang = "es-ES";
+  utterance.rate = 0.8;
+  const voices = window.speechSynthesis.getVoices();
+  utterance.voice = voices.find(voice => voice.lang === "es-ES") ?? voices.find(voice => voice.lang.startsWith("es")) ?? null;
+  utterance.onerror = event => {
+    if (event.error !== "interrupted" && event.error !== "canceled") get("audio-fallback").open = true;
+  };
+  window.speechSynthesis.speak(utterance);
+});
+render(false);
+</script>
+</body>
+</html>
