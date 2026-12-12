@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111313">
+<title>Mathe-Mission · Nachtschicht</title>
+<style>
+:root{color-scheme:dark;--base:#111313;--panel:#1b201f;--line:#45504b;--ink:#f6faf3;--dim:#b1beb5;--lime:#d8ff53;--orange:#ffab69;--green:#a6f594}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#303b23,transparent 58%),var(--base);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;min-height:100vh}main{max-width:640px;margin:auto;padding:20px 16px 36px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-weight:850}header span{color:var(--lime);font-variant-numeric:tabular-nums}section{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(16px,5vw,32px)}h1,h2,p{margin:0 0 14px}h1{font:950 clamp(2.6rem,10vw,4.7rem)/.93 system-ui;letter-spacing:-.07em;text-transform:uppercase}h2{font-size:clamp(1.35rem,6vw,2rem);line-height:1.15}small,.muted{color:var(--dim)}.eyebrow{color:var(--lime);font-size:.77rem;font-weight:850;letter-spacing:.11em;text-transform:uppercase}.topics{padding-left:22px;margin-bottom:20px}button{font:inherit;font-weight:800;min-height:50px;border-radius:10px;border:1px solid var(--line);background:#292f2b;color:var(--ink);padding:9px 10px;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid white;outline-offset:3px}.primary{background:var(--lime);color:#171b0d;width:100%;border:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.right{border-color:var(--green);background:#244126}.wrong{border-color:var(--orange);background:#54351f}button:disabled{opacity:1;cursor:default}progress{width:100%;height:8px;display:block;margin:0 0 14px;accent-color:var(--lime)}.feedback{border-left:4px solid var(--lime);padding:10px 12px;background:#151917;margin-bottom:14px}.feedback p{margin:4px 0 0}.feedback.miss{border-color:var(--orange)}.stack{font:800 1.65rem/1.25 ui-monospace,monospace;width:max-content;text-align:right;margin:14px auto;white-space:pre}.stack span{display:block;border-top:2px solid var(--dim)}figure{margin:14px 0}figcaption{font-size:.85rem;color:var(--dim);margin-bottom:5px}.bar{display:grid;grid-template-columns:4.7rem 1fr;gap:8px;align-items:center;margin:5px 0}.track{background:repeating-linear-gradient(90deg,#303934 0 calc(16.6667% - 1px),#56625a calc(16.6667% - 1px) 16.6667%);height:18px}.fill{height:100%;background:var(--lime)}.axis{display:flex;justify-content:space-between;margin-left:5.2rem;font-size:.78rem;color:var(--dim)}.pop{animation:pop .35s ease-out}@keyframes pop{50%{transform:translateY(-3px);background:#303d22}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}[hidden]{display:none!important}
+</style>
+</head>
+<body><main>
+<header><strong>MATHE-MISSION</strong><span id="score">0 / 10.000</span></header>
+<progress id="progress" max="24" value="0" aria-label="Beantwortete Aufgaben" hidden></progress>
+<section id="screen"></section>
+</main>
+<script>
+'use strict';
+const chart = [['Montag',4],['Dienstag',8],['Mittwoch',6],['Donnerstag',12]];
+const questions = [
+ ['Grundrechenarten','Was ist 36 + 27?',63,[53,62,73],'36 + 20 = 56. Dann 56 + 7 = 63.'],
+ ['Grundrechenarten','Was ist 81 − 34?',47,[57,43,51],'81 − 30 = 51. Dann 51 − 4 = 47.'],
+ ['Grundrechenarten','Was ist 7 × 8?',56,[48,54,64],'8 × 8 = 64. Eine Achtergruppe weniger ergibt 56.'],
+ ['Grundrechenarten','Was ist 72 : 9?',8,[6,7,9],'Gesucht ist die Zahl, die mal 9 genau 72 ergibt. 8 × 9 = 72.'],
+ ['Zahlen bis 10.000','Welche Zahl kommt direkt nach 3.999?',4000,[3998,3900,4100],'Ein Schritt nach vorne bedeutet +1. 3.999 + 1 = 4.000.'],
+ ['Daten und Zufall','In einer Box sind nur grüne Chips. Ziehen ohne Hinsehen: Wie wahrscheinlich ist Grün?','sicher',['unmöglich','eher wahrscheinlich','eher unwahrscheinlich'],'Jeder Chip ist grün. Egal, welchen du ziehst, er ist grün.'],
+ ['Zahlen bis 10.000','Wie viel ist die 7 in der Zahl 4.782 wert?',700,[7,70,7000,400,80],'4.782 besteht aus 4.000 + 700 + 80 + 2. Die 7 steht bei den Hundertern.'],
+ ['Zahlen vergleichen','Welches Zeichen gehört in die Lücke? 5.041 □ 5.014','>',['<','=','+','−','×'],'Tausender und Hunderter sind gleich. Die 4 Zehner links sind mehr als der 1 Zehner rechts. Also 5.041 > 5.014.'],
+ ['Zahlen bis 10.000','Welcher volle Hunderter liegt direkt unter 6.082?',6000,[6080,6070,6100,5900,6200],'6.082 liegt zwischen 6.000 und 6.100. Der kleinere der beiden Hunderter ist 6.000.'],
+ ['Addition bis 10.000','Was ist 3.405 + 2.180?',5585,[5485,5505,5685,6585,5575],'3.405 + 2.000 = 5.405. Dann 5.405 + 180 = 5.585.'],
+ ['Subtraktion bis 10.000','Was ist 8.070 − 2.450?',5620,[5520,5680,5720,6520,6060],'8.070 − 2.000 = 6.070. Minus 400 ergibt 5.670. Minus 50 ergibt 5.620.'],
+ ['Diagramme','Das Diagramm zeigt gesammelte Chips. An welchem Tag wurden die meisten gesammelt?','Donnerstag',['Montag','Dienstag','Mittwoch','Montag und Dienstag','Dienstag und Mittwoch'],'Donnerstag hat mit 12 Chips den längsten Balken.','chart'],
+ ['Zahlen bis 10.000','Welche Zahl liegt genau in der Mitte zwischen 4.600 und 5.000?',4800,[4600,4650,4700,4750,4850,4900,4950],'Zwischen 4.600 und 5.000 liegen 400. Die Hälfte ist 200. 4.600 + 200 = 4.800.'],
+ ['Schriftliche Addition','Rechne schriftlich. Was kommt unter den Strich?',6245,[6145,6135,6235,6255,6345,7245,6225],'Von rechts: 8 + 7 = 15 (5, Übertrag 1). 6 + 7 + 1 = 14 (4, Übertrag 1). 4 + 7 + 1 = 12 (2, Übertrag 1). 3 + 2 + 1 = 6.',['  3468','+ 2777']],
+ ['Schriftliche Subtraktion','Rechne schriftlich. Was kommt unter den Strich?',4154,[4164,4254,4264,5154,4144,4244,4156],'Bei den Einern tauschst du einen Zehner: 12 − 8 = 4. Dann tauschst du einen Hunderter: 12 − 7 = 5. Die beiden Tausender und 4 Hunderter, die du unten abziehst, rechnest du in ihren Spalten: 6 − 2 = 4 und 5 − 4 = 1.',['  6632','− 2478']],
+ ['Zahlen vergleichen','Welches Zahlenpaar passt zu □ = □?','6.000 + 90 und 6.090',['6.000 + 9 und 6.090','6.000 + 900 und 6.090','6.000 + 90 und 6.009','6.000 + 90 und 6.900','6.000 + 9 und 6.900','6.000 + 900 und 6.009','6.000 + 90 und 6.099'],'90 sind neun Zehner. 6.000 + 90 ergibt 6.090.'],
+ ['Diagramme','Wie viele Chips wurden am Dienstag und Mittwoch zusammen gesammelt?',14,[8,10,12,16,18,20,22],'Am Dienstag sind es 8 Chips, am Mittwoch 6. 8 + 6 = 14.','chart'],
+ ['Daten und Zufall','In einer Box liegen 7 grüne, 2 blaue und 1 roter Chip. Welche Aussage stimmt?','Grün ist am wahrscheinlichsten.',['Rot ist am wahrscheinlichsten.','Blau ist am wahrscheinlichsten.','Grün ist sicher.','Rot ist unmöglich.','Blau ist unmöglich.','Alle Farben sind gleich wahrscheinlich.','Rot ist wahrscheinlicher als Blau.'],'Es gibt mehr grüne Chips (7) als blaue (2) oder rote (1). Darum ist Grün am wahrscheinlichsten.'],
+ ['Grundrechenarten','Welche Zahl fehlt? (96 − 40) : □ = 7',8,[2,3,4,5,6,7,9,10,12],'Zuerst die Klammer: 96 − 40 = 56. Jetzt suchst du die Zahl, die mal 7 genau 56 ergibt. 8 × 7 = 56.'],
+ ['Zahlen bis 10.000','Welche Zahl liegt 350 unter 10.000?',9650,[9350,9450,9550,9600,9640,9660,9700,9750,9850],'10.000 − 300 = 9.700. Dann 9.700 − 50 = 9.650.'],
+ ['Schriftliche Subtraktion','Knack die Nullenkette. Was kommt unter den Strich?',3642,[3542,3632,3652,3742,4642,4542,3648,4358,3658],'Bei den Einern brauchst du einen Zehner. Weil Zehner und Hunderter null sind, tauschst du einen Tausender erst in Hunderter, dann einen Hunderter in Zehner und einen Zehner in Einer. Oben bleiben 7 Tausender, 9 Hunderter, 9 Zehner und 10 Einer. Von rechts: 10 − 8 = 2, 9 − 5 = 4, 9 − 3 = 6, 7 − 4 = 3.',['  8000','− 4358']],
+ ['Schriftliche Addition','Rechne schriftlich. Was kommt unter den Strich?',10000,[8990,9000,9090,9900,9909,9990,9999,10001,10010],'Von rechts: 2 + 8 = 10. Schreib 0 und übertrage 1. Auch bei den Zehnern, Hundertern und Tausendern ergibt die Summe mit dem Übertrag jeweils 10. Ganz links bleibt die 1 stehen.',['  6742','+ 3258']],
+ ['Diagramme','Wie viele Chips mehr gab es am Donnerstag als am Montag und Mittwoch zusammen?',2,[0,1,3,4,5,6,8,10,12],'Montag und Mittwoch zusammen: 4 + 6 = 10. Donnerstag: 12. Der Unterschied ist 12 − 10 = 2.','chart'],
+ ['Daten und Zufall','In einer Box liegen 5 grüne und 3 blaue Chips. Wie viele blaue Chips musst du dazulegen, damit beide Farben gleich wahrscheinlich sind?',2,[0,1,3,4,5,6,7,8,9],'Beide Farben brauchen die gleiche Anzahl. Von 3 blauen bis zu 5 blauen Chips fehlen genau 2.']
+];
+const levels = ['Warmfahren','Hochschalten','Nachtschicht','Bossrunde'];
+const points = i => [100,300,500][Math.floor(i/6)] ?? (i<22 ? 750 : 800);
+const fmt = n => typeof n === 'number' ? n.toLocaleString('de-DE',{minimumGroupingDigits:1}).replace(/^(\d)(\d{3})$/,'$1.$2') : n;
+const screen = document.querySelector('#screen');
+const progress = document.querySelector('#progress');
+const scoreLabel = document.querySelector('#score');
+let index, score, correct, practice, round;
+function heading(tag, value){
+ const el=document.createElement(tag);el.textContent=value;el.tabIndex=-1;screen.append(el);return el;
+}
+function start(review=[]){
+ round=review.length ? review : questions.map((_,i)=>i);
+ practice=[];index=0;score=0;correct=0;
+ progress.hidden=false;progress.max=round.length;
+ update();show();
+}
+function update(){
+ scoreLabel.textContent=fmt(score)+' / '+fmt(round.reduce((s,i)=>s+points(i),0));
+ progress.value=index;
+}
+function home(){
+ screen.innerHTML='<p class="eyebrow">4. Klasse · Mathe-Training</p><h1>Schicht<br>am Block</h1><p>Vier Runden, 24 Aufgaben. Knack die Bossrunde und hol dir bis zu <strong>10.000 Punkte</strong>.</p><ul class="topics"><li>Plus, Minus, Mal und Geteilt bis 100</li><li>Zahlen bis 10.000 und Zahlenvergleich</li><li>Schriftlich addieren und subtrahieren</li><li>Diagramme lesen und Zufall einschätzen</li></ul><p class="muted">Tipp die Lösung an. Punkte gibt es beim ersten Treffer. Wenn du danebenliegst, siehst du den Rechenweg und kannst am Ende gezielt nachlegen.</p><button class="primary">Mission starten</button>';
+ screen.querySelector('button').onclick=()=>start();
+}
+function show(){
+ const qIndex=round[index], level=Math.floor(qIndex/6);
+ const [topic, prompt, solution, distractors, explanation, visual]=questions[qIndex];
+ screen.innerHTML='';
+ heading('p',levels[level]+' · '+(index+1)+' / '+round.length).className='eyebrow';
+ heading('p',topic+' · '+fmt(points(qIndex))+' Punkte').className='muted';
+ const title=heading('h2',prompt);
+ if(visual==='chart'){
+  const figure=document.createElement('figure');
+  figure.innerHTML='<figcaption>Gesammelte Chips · Ein Abschnitt steht für 2 Chips</figcaption>';
+  for(const [day,count] of chart){
+   const row=document.createElement('div');row.className='bar';
+   row.setAttribute('role','img');row.setAttribute('aria-label',day+': '+count+' Chips');
+   row.innerHTML='<span>'+day+'</span><div class="track" aria-hidden="true"><div class="fill" style="width:'+count/12*100+'%"></div></div>';
+   figure.append(row);
+  }
+  figure.insertAdjacentHTML('beforeend','<div class="axis" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span></div>');
+  screen.append(figure);
+ } else if(visual){
+  const stack=document.createElement('div');stack.className='stack';stack.textContent=visual.join('\n');
+  const line=document.createElement('span');line.textContent='?';stack.append(line);screen.append(stack);
+ }
+ const grid=document.createElement('div');grid.className='grid';screen.append(grid);
+ const options=[...distractors,solution];
+ for(let i=options.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[options[i],options[j]]=[options[j],options[i]];
+ }
+ const feedback=document.createElement('div');feedback.className='feedback';feedback.hidden=true;feedback.setAttribute('role','status');
+ const next=document.createElement('button');next.className='primary';next.hidden=true;
+ next.textContent=index===round.length-1?'Ergebnis ansehen':'Weiter';
+ next.onclick=()=>index===round.length ? finish() : show();
+ options.forEach(option=>{
+  const button=document.createElement('button');button.textContent=fmt(option);grid.append(button);
+  button.onclick=()=>{
+   const hit=option===solution;
+   for(const [i,choice] of [...grid.children].entries()){
+    choice.disabled=true;
+    if(options[i]===solution) choice.classList.add('right');
+   }
+   if(hit){score+=points(qIndex);correct++;}
+   else{practice.push(qIndex);button.classList.add('wrong');}
+   const cheers=['Sauber!','Bämm, sitzt!','Stark gerechnet!','Treffer!'];
+   const label=document.createElement('strong');
+   label.textContent=hit ? cheers[qIndex%cheers.length]+' +'+fmt(points(qIndex)) : 'Knapp daneben. Richtig ist '+fmt(solution)+'.';
+   const why=document.createElement('p');why.textContent=explanation;
+   feedback.append(label,why);feedback.hidden=false;
+   feedback.classList.add(hit?'pop':'miss');
+   next.hidden=false;index++;update();
+   next.scrollIntoView({block:'nearest'});
+  };
+ });
+ screen.append(feedback,next);title.focus();
+}
+function finish(){
+ const perfect=correct===round.length;
+ const full=round.length===questions.length;
+ screen.innerHTML='';
+ heading('p','Ergebnis').className='eyebrow';
+ const title=heading('h1',perfect ? (full?'Bossrunde geknackt!':'Alles sitzt!') : 'Schicht geschafft.');
+ heading('p',fmt(score)+' Punkte · '+correct+' von '+round.length+' richtig');
+ heading('p',perfect?'Saubere Arbeit. Jede Antwort hat gesessen.':'Jetzt kennst du die kniffligen Stellen. Hol dir die Aufgaben zurück.');
+ if(practice.length){
+  const review=document.createElement('button');review.className='primary';review.textContent='Danebengegangene Aufgaben üben';review.onclick=()=>start(practice);screen.append(review);
+ }
+ const restart=document.createElement('button');restart.className='primary';restart.style.marginTop='10px';restart.textContent='Ganze Mission neu starten';restart.onclick=()=>start();screen.append(restart);
+ title.focus();
+}
+home();
+</script></body></html>
