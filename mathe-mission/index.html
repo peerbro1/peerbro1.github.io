@@ -9,9 +9,36 @@
 :root{color-scheme:dark;--base:#111313;--panel:#1b201f;--line:#45504b;--ink:#f6faf3;--dim:#b1beb5;--lime:#d8ff53;--orange:#ffab69;--green:#a6f594}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#303b23,transparent 58%),var(--base);color:var(--ink);font:1rem/1.5 system-ui,sans-serif;min-height:100vh}main{max-width:640px;margin:auto;padding:20px 16px 36px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;font-weight:850}header span{color:var(--lime);font-variant-numeric:tabular-nums}section{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(16px,5vw,32px)}h1,h2,p{margin:0 0 14px}h1{font:950 clamp(2.6rem,10vw,4.7rem)/.93 system-ui;letter-spacing:-.07em;text-transform:uppercase}h2{font-size:clamp(1.35rem,6vw,2rem);line-height:1.15}small,.muted{color:var(--dim)}.eyebrow{color:var(--lime);font-size:.77rem;font-weight:850;letter-spacing:.11em;text-transform:uppercase}.topics{padding-left:22px;margin-bottom:20px}button{font:inherit;font-weight:800;min-height:50px;border-radius:10px;border:1px solid var(--line);background:#292f2b;color:var(--ink);padding:9px 10px;overflow-wrap:anywhere;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid white;outline-offset:3px}.primary{background:var(--lime);color:#171b0d;width:100%;border:0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.right{border-color:var(--green);background:#244126}.wrong{border-color:var(--orange);background:#54351f}button:disabled{opacity:1;cursor:default}progress{width:100%;height:8px;display:block;margin:0 0 14px;accent-color:var(--lime)}.feedback{border-left:4px solid var(--lime);padding:10px 12px;background:#151917;margin-bottom:14px}.feedback p{margin:4px 0 0}.feedback.miss{border-color:var(--orange)}.stack{font:800 1.65rem/1.25 ui-monospace,monospace;width:max-content;text-align:right;margin:14px auto;white-space:pre}.stack span{display:block;border-top:2px solid var(--dim)}figure{margin:14px 0}figcaption{font-size:.85rem;color:var(--dim);margin-bottom:5px}.bar{display:grid;grid-template-columns:4.7rem 1fr;gap:8px;align-items:center;margin:5px 0}.track{background:repeating-linear-gradient(90deg,#303934 0 calc(var(--division,16.6667%) - 1px),#56625a calc(var(--division,16.6667%) - 1px) var(--division,16.6667%));height:18px}.fill{height:100%;background:var(--lime)}.axis{display:flex;justify-content:space-between;margin-left:5.2rem;font-size:.78rem;color:var(--dim)}.pop{animation:pop .35s ease-out}@keyframes pop{50%{transform:translateY(-3px);background:#303d22}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}[hidden]{display:none!important}
 
-body{background:linear-gradient(180deg,#12162557,#101118a6 65%,#101118e8),url("insel.webp") center 42% / cover fixed,#171d2d}
+body{background:#121822}
+.arena{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,36%);align-items:end;min-height:180px;margin:0 0 12px;border:1px solid #6b819d;border-radius:16px;background:#1f354e}
+.arena-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 53%;z-index:-2}
+.arena::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b1429d9 0%,#0b14297d 42%,transparent 80%),linear-gradient(0deg,#0b14298c,transparent 58%)}
+.arena-copy{min-width:0;padding:12px 0 12px 13px;text-shadow:0 1px 5px #090e1b}
+.arena-copy strong,.arena-copy span{display:block}
+.arena-copy strong{font-size:clamp(1rem,5vw,1.3rem);line-height:1.15}
+.arena-copy span{font-size:.83rem;margin-top:3px}
+#skin-level{color:var(--lime);font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.fighter{width:100%;height:170px;display:block;filter:drop-shadow(0 3px 4px #071028)}
+.fighter [data-unlock]{display:none}
+.fighter [data-unlock].unlocked{display:inline}
+.arena.in-game{min-height:126px;scroll-margin-top:68px}
+.arena.in-game .fighter{height:122px}
+.upgrade{margin:0 0 12px;padding:8px 11px;background:#283821;color:#e3ff96;border:1px solid #74883d;border-radius:10px;font-weight:850}
+.arena.leveled{animation:rank-up .55s ease-out}
+@keyframes rank-up{50%{box-shadow:0 0 17px #d8ff53;border-color:#d8ff53}}
+@media(max-width:400px){
+ main{padding:10px 10px 20px}
+ header{gap:6px;margin-bottom:8px;font-size:.81rem}
+ header button{padding-inline:7px}
+ section{padding:13px}
+ .overview{padding:8px 10px;margin-bottom:8px;font-size:.88rem}
+ .arena{margin-bottom:8px}
+ .grid{margin:12px 0}
+ .grid button{min-height:48px;font-size:.94rem}
+}
+
 section{background:#161c25ed;border-color:#53617a}
-header{background:#151923e8;border:1px solid #53617a;border-radius:12px;padding:8px 10px;flex-wrap:wrap}
+header{position:sticky;top:0;z-index:2;background:#151923f5;border:1px solid #53617a;border-radius:12px;padding:8px 10px;flex-wrap:wrap}
 header button{min-height:44px;background:#282c41}
 header span{margin-left:auto}
 .overview{background:#151923ed;border:1px solid #53617a;border-radius:12px;padding:12px;margin:0 0 14px}
@@ -25,6 +52,44 @@ header span{margin-left:auto}
 </head>
 <body><main>
 <header><button id="menu-button" hidden>Hauptmenü</button><strong>MATHE-MISSION</strong><span id="score">0 / 10.000 Punkte</span></header>
+<div class="arena" id="arena">
+ <img class="arena-photo" src="insel.webp" width="660" height="990" alt="" fetchpriority="high">
+ <div class="arena-copy">
+  <span id="skin-level">Level 0</span>
+  <strong id="skin-name">Rookie</strong>
+  <span id="skin-next">Level 1 bei 10 %</span>
+ </div>
+ <svg class="fighter" id="fighter" viewBox="0 0 150 178" role="img" aria-label="Rookie im Trainingsanzug">
+  <defs>
+   <linearGradient id="armor" x2="1" y2="1"><stop stop-color="#b1fafa"/><stop offset=".48" stop-color="#3d90b8"/><stop offset="1" stop-color="#223050"/></linearGradient>
+   <linearGradient id="elite" x2="1" y2="1"><stop stop-color="#fffab4"/><stop offset=".5" stop-color="#ffab46"/><stop offset="1" stop-color="#862044"/></linearGradient>
+   <radialGradient id="aura"><stop stop-color="#f6ff81" stop-opacity=".85"/><stop offset="1" stop-color="#b6ff78" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g data-unlock="9"><ellipse cx="76" cy="93" rx="72" ry="81" fill="url(#aura)"/><path d="M75 15 130 40 136 100 107 151 75 168 42 150 13 100 20 40Z" fill="none" stroke="#dcffa0" stroke-width="2" opacity=".8"/></g>
+  <ellipse cx="76" cy="170" rx="48" ry="6" fill="#141d31" opacity=".8"/>
+  <g data-unlock="8" fill="#533878" stroke="#c68cff" stroke-width="2" stroke-linejoin="round"><path d="M58 62 28 45 12 23 19 67 44 97 14 92 37 121 60 111Z"/><path d="m93 62 30-17 16-22-7 44-25 30 30-5-23 29-23-10Z"/></g>
+  <g stroke="#131d34" stroke-width="3" stroke-linejoin="round">
+   <path d="m51 109 48 0-3 22 4 25-2 12H78l-3-39-5 24-3 15H45l4-16z" fill="#33435a"/>
+   <path d="m45 157 22 1-1 11H39v-7zM80 158l19-1 10 5v7H80z" fill="#182339"/>
+   <path d="m53 56-13 9-9 37 9 11 10-7 9-32m38-18 13 9 9 37-9 11-10-7-9-32" fill="#314c64"/>
+   <path d="m62 51-12 9 1 36-4 19 53 0-4-19 4-36-14-9z" fill="#377783"/>
+   <path d="m50 106 48 0 2 9H47z" fill="#243044"/>
+   <path d="m61 55 14 8 13-9" fill="none" stroke="#203c51" stroke-width="5"/>
+   <path d="M60 26 74 20 87 24 93 38 86 52 76 58 65 54 57 42Z" fill="#d78c67"/>
+   <path d="m56 38 2-17 10-8 20 3 6 16-10-5-15 5-7 8Z" fill="#202c43"/>
+   <path d="M69 41h3m8 0h3m-9 9h6" fill="none" stroke-linecap="round" stroke-width="2"/>
+  </g>
+  <g data-unlock="1"><path d="m61 53 14 7 15-7-3 12-10 4 8 21-8 5-12-27-6-4z" fill="#ff845e" stroke="#6c3340" stroke-width="2"/></g>
+  <g data-unlock="2" fill="#5a82a0" stroke="#1b2b45" stroke-width="2"><path d="m37 82 13 1-4 20-10 7-5-8zM113 82l-13 1 4 20 10 7 5-8z"/><path d="m52 137 14 2-1 12-15 3zm31 2 14-2 2 17-15-3z"/></g>
+  <g data-unlock="3"><path d="m53 64 18 2 4 7 4-7 17-2-2 25-18 12-19-12Z" fill="url(#armor)" stroke="#223454" stroke-width="2"/><path d="m68 83 7-7 8 7-8 8z" fill="#d8ff70"/></g>
+  <g data-unlock="4" fill="url(#armor)" stroke="#172842" stroke-width="2"><path d="M38 61 53 57 63 67 48 78 35 73Z"/><path d="m112 61-15-4-10 10 15 11 13-5z"/></g>
+  <g data-unlock="5"><path d="m55 41 2-21 9-7 20 1 10 9 1 19-9 14-12 6-14-7Z" fill="url(#armor)" stroke="#1b2c47" stroke-width="2"/><path d="m59 33 16 3 17-3-3 10-14 3-13-3z" fill="#141b36"/><path d="m64 37 11 3 12-3" fill="none" stroke="#9effe2" stroke-width="2"/></g>
+  <g data-unlock="6" stroke-linejoin="round"><path d="m110 117 3 15-7 5-16-29 5-7 12 8 19-15 8 7-17 10z" fill="#24324d" stroke="#0f1930" stroke-width="2"/><path d="m108 111 19-17 8-8 6 4-4 11-20 15z" fill="#69e8e0" stroke="#1b4559" stroke-width="2"/></g>
+  <g data-unlock="7" stroke-linejoin="round"><path d="m28 133 15-25-3-5-10 4L13 66 8 53 5 66l12 49-7 6 4 5 10-7 1 12z" fill="#a5ffee" stroke="#27586c" stroke-width="2"/><path d="m9 66 17 45" stroke="white" stroke-width="2"/></g>
+  <g data-unlock="9" fill="url(#elite)" stroke="#733b52" stroke-width="2"><path d="m38 60 14-6 10 8-12 8-17 5zM112 60l-14-6-10 8 12 8 17 5z"/><path d="m65 86 10-10 11 10-11 13z"/></g>
+  <g data-unlock="10" stroke-linejoin="round"><path d="m57 30-6-16 13 7 11-10 11 10 13-7-6 16-18 5z" fill="url(#elite)" stroke="#663957" stroke-width="2"/><path d="m116 113 12-46 9-10-1 16-11 42 10 3-2 6-27-6 2-6Z" fill="#faffb4" stroke="#bd6855" stroke-width="2"/><path d="m58 103 17 9 18-9-4 15-14 6-14-6z" fill="url(#elite)" stroke="#733b52" stroke-width="2"/></g>
+ </svg>
+</div>
 <div class="overview">
  <p id="completion">0 % geschafft · 0 von 60 Aufgaben</p>
  <progress id="progress" max="60" value="0" aria-labelledby="completion"></progress>
@@ -620,6 +685,30 @@ const menu = document.querySelector('#menu');
 const menuButton = document.querySelector('#menu-button');
 const completion = document.querySelector('#completion');
 const accuracy = document.querySelector('#accuracy');
+const arena = document.querySelector('#arena');
+const fighter = document.querySelector('#fighter');
+const skinLevel = document.querySelector('#skin-level');
+const skinName = document.querySelector('#skin-name');
+const skinNext = document.querySelector('#skin-next');
+const equipment = [...fighter.querySelectorAll('[data-unlock]')];
+const skins = [
+ 'Rookie','Sturmschal','Armschutz & Knieschoner','Brustpanzer','Schulterpanzer',
+ 'Sturmhelm','Plasma-Blaster','Energieklinge','Gleiterflügel','Goldpanzer & Sturmaura','Monsterkämpfer'
+];
+const unlocks = [...skins.slice(0,10),'Monsterkämpfer mit Krone und Sturmklinge'];
+function rank(){
+ return Math.floor(mission.answered*10/questions.length);
+}
+function showSkin(){
+ const level=rank();
+ skinLevel.textContent='Level '+level;
+ skinName.textContent=skins[level];
+ skinNext.textContent=level===10 ? 'Maximalstufe erreicht' : 'Level '+(level+1)+' bei '+(level+1)*10+' %';
+ fighter.setAttribute('aria-label','Spielfigur, Level '+level+': '+unlocks[level]);
+ for(const piece of equipment){
+  piece.classList.toggle('unlocked',Number(piece.dataset.unlock)<=level);
+ }
+}
 const mission = {answered:0,correct:0,score:0};
 const scoreLabel = document.querySelector('#score');
 let index, score, correct, practice, round, reviewing;
@@ -629,6 +718,7 @@ function heading(tag, value){
 function openGame(){
  menu.hidden=true;
  screen.hidden=false;
+ arena.classList.add('in-game');
  menuButton.hidden=false;
  (screen.querySelector('h2, h1') || screen).focus();
 }
@@ -648,8 +738,10 @@ function update(){
  const hits=mission.answered ? Math.round(mission.correct/mission.answered*100) : 0;
  accuracy.hidden=mission.answered===0;
  accuracy.textContent=hits+' % Trefferquote im ersten Durchlauf';
+ showSkin();
 }
 function home(){
+ arena.classList.remove('in-game');
  screen.hidden=true;
  menu.hidden=false;
  menuButton.hidden=true;
@@ -717,10 +809,23 @@ function show(){
    const why=document.createElement('p');why.textContent=explanation;
    feedback.append(label,why);feedback.hidden=false;
    feedback.classList.add(hit?'pop':'miss');
+   const previousRank=rank();
    next.hidden=false;index++;
    if(!reviewing) Object.assign(mission,{answered:index,correct,score});
    update();
-   next.scrollIntoView({block:'nearest'});
+   if(rank()>previousRank){
+    const upgrade=document.createElement('p');
+    upgrade.className='upgrade';
+    upgrade.setAttribute('role','status');
+    upgrade.textContent='LEVEL '+rank()+' FREIGESCHALTET · '+unlocks[rank()];
+    screen.insertBefore(upgrade,feedback);
+    arena.classList.remove('leveled');
+    void arena.offsetWidth;
+    arena.classList.add('leveled');
+    arena.scrollIntoView({block:'start'});
+   } else {
+    next.scrollIntoView({block:'nearest'});
+   }
   };
  });
  screen.append(feedback,next);title.focus();
