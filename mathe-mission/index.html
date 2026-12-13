@@ -713,6 +713,38 @@ function showSkin(){
 const mission = {answered:0,correct:0,score:0};
 const scoreLabel = document.querySelector('#score');
 let index, score, correct, practice, round, reviewing;
+const storageKey='mathe-mission:spielstand:v1';
+const missionRound=questions.map((_,i)=>i);
+function saveGame(){
+ try {
+  localStorage.setItem(storageKey,JSON.stringify({mission,round,index,score,correct,practice,reviewing}));
+ } catch {
+  // The current session still works if browser storage is unavailable.
+ }
+}
+function restoreGame(){
+ let saved;
+ try {
+  saved=JSON.parse(localStorage.getItem(storageKey));
+ } catch {
+  return;
+ }
+ const whole=(value,max)=>Number.isInteger(value)&&value>=0&&value<=max;
+ if(!saved || !Array.isArray(saved.round) || !Array.isArray(saved.practice) ||
+    !saved.round.length || saved.round.length>questions.length ||
+    !saved.round.every(i=>whole(i,questions.length-1)) ||
+    !whole(saved.index,saved.round.length) ||
+    !saved.practice.every(i=>saved.round.slice(0,saved.index).includes(i)) ||
+    !whole(saved.correct,saved.index) || !whole(saved.score,10000) ||
+    !whole(saved.mission?.answered,questions.length) ||
+    !whole(saved.mission.correct,saved.mission.answered) ||
+    !whole(saved.mission.score,10000)) return;
+ ({round,index,score,correct,practice,reviewing}=saved);
+ Object.assign(mission,saved.mission);
+ update();
+ if(index===round.length) finish();
+ else show();
+}
 function heading(tag, value){
  const el=document.createElement(tag);el.textContent=value;el.tabIndex=-1;screen.append(el);return el;
 }
@@ -725,10 +757,10 @@ function openGame(){
 }
 function start(review=[]){
  reviewing=review.length>0;
- round=reviewing ? review : questions.map((_,i)=>i);
+ round=reviewing ? review : missionRound;
  if(!reviewing) Object.assign(mission,{answered:0,correct:0,score:0});
  practice=[];index=0;score=0;correct=0;
- update();show();openGame();
+ saveGame();update();show();openGame();
 }
 function update(){
  const total=questions.length;
@@ -750,7 +782,7 @@ function home(){
  const actions=menu.querySelector('.menu-actions');
  const primary=document.createElement('button');
  primary.className='primary';
- primary.textContent=round ? (index===round.length ? 'Zurück zum Spielstand' : 'Mission fortsetzen') : 'Mission starten';
+ primary.textContent=round ? (index===round.length ? 'Spielstand ansehen' : 'Mission fortsetzen') : 'Mission starten';
  primary.onclick=round ? openGame : ()=>start();
  actions.append(primary);
  if(round && mission.answered===questions.length){
@@ -813,6 +845,7 @@ function show(){
    const previousRank=rank();
    next.hidden=false;index++;
    if(!reviewing) Object.assign(mission,{answered:index,correct,score});
+   saveGame();
    update();
    if(rank()>previousRank){
     const upgrade=document.createElement('p');
@@ -845,5 +878,6 @@ function finish(){
  const restart=document.createElement('button');restart.className='primary';restart.style.marginTop='10px';restart.textContent='Ganze Mission neu starten';restart.onclick=()=>start();screen.append(restart);
  title.focus();
 }
+restoreGame();
 home();
 </script></body></html>
