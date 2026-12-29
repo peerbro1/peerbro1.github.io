@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Peer Meyer-Puttlitz – Kundenservice-Steuerung, Prozessmanagement, Führung und Weiterentwicklung.">
+  <meta name="theme-color" content="#192019">
+  <title>Peer Meyer-Puttlitz</title>
+  <style>
+    :root {
+      --ink: #182019;
+      --paper: #f4f0e6;
+      --paper-deep: #e7dfcf;
+      --olive: #6f7655;
+      --olive-dark: #3f4938;
+      --sand: #c5ad86;
+      --white: #fffdf7;
+      --line: rgba(24, 32, 25, .14);
+      --shadow: 0 24px 70px rgba(27, 31, 24, .17);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 8%, rgba(197, 173, 134, .24), transparent 30rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(24, 32, 25, .93);
+      color: var(--white);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-inner {
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand { font-weight: 750; letter-spacing: -.02em; text-decoration: none; }
+    .nav-links { display: flex; gap: 26px; font-size: .92rem; }
+    .nav-links a { color: rgba(255, 253, 247, .72); text-decoration: none; }
+    .nav-links a:hover { color: var(--white); }
+
+    .hero {
+      min-height: 760px;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: clamp(44px, 7vw, 100px);
+      padding: 78px 0 90px;
+    }
+
+    .eyebrow {
+      margin: 0 0 22px;
+      color: var(--olive-dark);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 760px;
+      margin-bottom: 28px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.8rem, 7.4vw, 7rem);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: .93;
+    }
+
+    .intro {
+      max-width: 680px;
+      margin-bottom: 34px;
+      color: rgba(24, 32, 25, .74);
+      font-size: clamp(1.05rem, 1.5vw, 1.26rem);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--white);
+      font-size: .94rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); background: var(--olive-dark); }
+    .button.secondary { background: transparent; color: var(--ink); }
+    .button.secondary:hover { background: rgba(24, 32, 25, .06); }
+
+    .portrait-wrap { position: relative; }
+    .portrait-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -18px 22px 22px -18px;
+      z-index: -1;
+      border-radius: 42% 58% 52% 48% / 38% 42% 58% 62%;
+      background: var(--olive);
+      transform: rotate(-3deg);
+    }
+    .portrait {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 42% 58% 52% 48% / 38% 42% 58% 62%;
+      object-fit: cover;
+      object-position: 48% center;
+      box-shadow: var(--shadow);
+    }
+
+    .quick-facts {
+      margin-top: -8px;
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .fact strong { display: block; margin-bottom: 3px; font-size: 1.1rem; }
+    .fact span { color: rgba(24, 32, 25, .62); font-size: .92rem; }
+
+    section { padding: 112px 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 50px;
+      align-items: start;
+      margin-bottom: 56px;
+    }
+    h2 {
+      margin-bottom: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 5vw, 4.3rem);
+      font-weight: 500;
+      letter-spacing: -.05em;
+      line-height: 1;
+    }
+    .section-lead { max-width: 690px; color: rgba(24, 32, 25, .7); font-size: 1.08rem; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      min-height: 280px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(255, 253, 247, .5);
+    }
+    .card-number {
+      display: inline-grid;
+      width: 38px;
+      height: 38px;
+      margin-bottom: 54px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--olive-dark);
+      color: var(--white);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+    h3 { margin-bottom: 12px; font-size: 1.22rem; line-height: 1.3; }
+    .card p { margin-bottom: 0; color: rgba(24, 32, 25, .66); font-size: .95rem; }
+
+    .projects { background: var(--ink); color: var(--white); }
+    .projects .eyebrow { color: var(--sand); }
+    .projects .section-lead { color: rgba(255, 253, 247, .65); }
+    .project-list { border-top: 1px solid rgba(255, 255, 255, .16); }
+    .project {
+      display: grid;
+      grid-template-columns: 80px .8fr 1.2fr;
+      gap: 28px;
+      padding: 34px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .16);
+    }
+    .project-index { color: var(--sand); font-family: Georgia, serif; font-size: 1.35rem; }
+    .project h3 { font-size: 1.45rem; }
+    .project p { margin-bottom: 0; color: rgba(255, 253, 247, .62); }
+
+    .video-card {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--ink);
+      box-shadow: var(--shadow);
+    }
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0d110e;
+    }
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .video-note {
+      margin: 0;
+      padding: 18px 22px;
+      color: rgba(255, 253, 247, .67);
+      font-size: .88rem;
+    }
+
+    .profile-copy {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+    .quote {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.85rem, 3.4vw, 3.25rem);
+      letter-spacing: -.045em;
+      line-height: 1.12;
+    }
+    .profile-text { color: rgba(24, 32, 25, .7); font-size: 1.05rem; }
+    .profile-text p:last-child { margin-bottom: 0; }
+
+    footer {
+      padding: 38px 0;
+      border-top: 1px solid var(--line);
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 24px; color: rgba(24, 32, 25, .64); font-size: .9rem; }
+    .footer-inner a { text-underline-offset: 4px; }
+
+    @media (max-width: 850px) {
+      .hero { min-height: auto; grid-template-columns: 1fr; padding-top: 58px; }
+      .portrait-wrap { width: min(520px, 90%); margin-inline: auto; }
+      .facts-grid, .card-grid { grid-template-columns: 1fr; }
+      .section-head, .profile-copy { grid-template-columns: 1fr; gap: 26px; }
+      .project { grid-template-columns: 50px 1fr; }
+      .project p { grid-column: 2; }
+      .card { min-height: 0; }
+      .card-number { margin-bottom: 34px; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 28px, 1160px); }
+      .nav-links { display: none; }
+      h1 { font-size: clamp(3.25rem, 17vw, 5rem); }
+      section { padding: 80px 0; }
+      .project { grid-template-columns: 36px 1fr; gap: 14px; }
+      .footer-inner { flex-direction: column; }
+    }
+  
+    /* Smartphone-Optimierung */
+    @media (max-width: 680px) {
+      body { overflow-x: hidden; }
+      .wrap { width: min(100% - 28px, 1160px); }
+      .nav-inner {
+        min-height: auto;
+        padding: 13px 0 10px;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      .brand { width: 100%; font-size: .96rem; }
+      .nav-links {
+        display: flex;
+        width: 100%;
+        gap: 18px;
+        overflow-x: auto;
+        padding: 0 0 3px;
+        font-size: .82rem;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 44px;
+        padding: 48px 0 64px;
+      }
+      h1 { font-size: clamp(3.2rem, 16vw, 4.8rem); }
+      h2 { font-size: clamp(2.25rem, 11vw, 3.3rem); }
+      .intro, .section-lead { font-size: 1rem; }
+      .actions { display: grid; grid-template-columns: 1fr; }
+      .button { width: 100%; padding-inline: 15px; text-align: center; overflow-wrap: anywhere; }
+      .portrait-wrap { width: min(100%, 440px); }
+      .quick-facts { margin-top: 0; }
+      section { padding: 76px 0; }
+      .section-head { margin-bottom: 38px; }
+      .card { padding: 24px; }
+      .project { grid-template-columns: 32px 1fr; gap: 12px; }
+      .project p { grid-column: 2; }
+      .video-card { border-radius: 16px; }
+      .video-note { padding: 15px 16px; font-size: .8rem; }
+      #kontakt .profile-text { min-width: 0; }
+      #kontakt a { overflow-wrap: anywhere; word-break: break-word; }
+      .footer-inner { flex-direction: column; gap: 8px; }
+      .footer-inner a { overflow-wrap: anywhere; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">Peer Meyer-Puttlitz</a>
+      <div class="nav-links" aria-label="Seitennavigation">
+        <a href="#profil">Profil</a>
+        <a href="#praxis">Praxis</a>
+        <a href="#weg">Mein Weg</a>
+        <a href="#kontakt">Kontakt</a>
+        <a href="peer-meyer-puttlitz-lebenslauf_alt.pdf" target="_blank">PDF</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Customer Service · Steuerung · Prozesse · Weiterentwicklung</p>
+        <h1>Peer<br>Meyer-Puttlitz</h1>
+        <p class="intro">Ich verbinde langjährige Kundenservice-Erfahrung mit operativer Steuerung, fundiertem Prozesswissen und Führungspraxis. Mein Schwerpunkt liegt auf der Weiterentwicklung leistungsfähiger Serviceorganisationen und der verlässlichen Steuerung interner Teams und externer Callcenter-Dienstleister.</p>
+        <div class="actions">
+          <a class="button" href="#praxis">Praxisbeispiele</a>
+          <a class="button secondary" href="lebenslauf_alt.html">Lebenslauf</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img class="portrait" src="peer-meyer-puttlitz.jpg" alt="Porträt von Peer Meyer-Puttlitz">
+      </div>
+    </div>
+
+    <div class="wrap quick-facts" aria-label="Kurzprofil">
+      <div class="facts-grid">
+        <div class="fact"><strong>25+ Jahre</strong><span>Kundenservice, CRM und Prozesse</span></div>
+        <div class="fact"><strong>Copilot Champion</strong><span>Ich unterstütze Kolleginnen und Kollegen beim Einsatz von Microsoft 365 Copilot.</span></div>
+        <div class="fact"><strong>Verbindend</strong><span>Fachbereich, Betrieb, IT und Partner</span></div>
+      </div>
+    </div>
+
+    <section id="video">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Persönlich vorgestellt</p>
+            <h2>Meine Perspektive auf KI im Kundenservice.</h2>
+          </div>
+          <p class="section-lead">In gut zwei Minuten stelle ich mich und meinen Blick auf sinnvolle AI-Anwendungen im Customer Service vor – von Automatisierung über Agent Support bis zur datenbasierten Optimierung.</p>
+        </div>
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/OQ5YWABMpjk?rel=0"
+              title="Peer Meyer-Puttlitz – KI und Customer Service"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p class="video-note">Transparenzhinweis: Dieses Video wurde mithilfe von KI generiert. Die dargestellten Inhalte und Aussagen stammen von mir. Das Video ist nicht gelistet und ausschließlich für den beruflichen Austausch vorgesehen. Mit dem Start gelten die Datenschutzbestimmungen von YouTube.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="profil">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Was ich einbringe</p>
+            <h2>Aus Erfahrung wird Umsetzung.</h2>
+          </div>
+          <p class="section-lead">Mein Schwerpunkt liegt in der Steuerung und Weiterentwicklung von Kundenservice-Organisationen. Für die tägliche Arbeit nutze ich unter anderem ServiceNow, Amazon Connect, Power BI und Microsoft 365 Copilot. Mit Power Automate und Power Apps habe ich erste praktische Erfahrungen gesammelt.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card">
+            <span class="card-number">01</span>
+            <h3>Kundenservice wirksam steuern</h3>
+            <p>Ich verbinde Kapazitäten, Qualität, Erreichbarkeit und operative Anforderungen zu einer verlässlichen Steuerung – mit klarem Blick auf Kunden, Mitarbeitende und wirtschaftliche Ziele.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">02</span>
+            <h3>Prozesse gezielt weiterentwickeln</h3>
+            <p>Ich analysiere Abläufe nicht nur auf dem Papier, sondern entlang realer Übergaben, Ausnahmen und Belastungssituationen. Daraus entstehen Verbesserungen, die im Tagesgeschäft tatsächlich funktionieren.</p>
+          </article>
+          <article class="card">
+            <span class="card-number">03</span>
+            <h3>Teams und Partner führen</h3>
+            <p>Ich schaffe klare Ziele, Verantwortlichkeiten und Entscheidungsgrundlagen – für interne Teams ebenso wie für externe Callcenter-Dienstleister und die Zusammenarbeit mit Fachbereichen, IT und Management.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects" id="praxis">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Ausgewählte Praxis</p>
+            <h2>Weiterentwicklung entsteht aus Steuerung, Prozesswissen und Konsequenz.</h2>
+          </div>
+          <p class="section-lead">Anonymisierte Beispiele aus meiner Arbeit. Im Mittelpunkt stehen eine verlässliche Kundenservice-Steuerung, belastbare Prozesse und gezielte Weiterentwicklung. Technologie und KI nutze ich dort, wo sie einen klaren operativen Mehrwert schaffen.</p>
+        </div>
+        <div class="project-list">
+          <article class="project">
+            <div class="project-index">01</div>
+            <h3>Operative Dienstleistersteuerung</h3>
+            <p>Steuerung externer Callcenter anhand vereinbarter KPIs. Laufende Bewertung von Erreichbarkeit, Qualität, Produktivität und Kapazitäten sowie Unterstützung der Partner bei Abweichungen und im täglichen Betrieb.</p>
+          </article>
+          <article class="project">
+            <div class="project-index">02</div>
+            <h3>Eigenentwickeltes KPI- und Steuerungstool</h3>
+            <p>Entwicklung eines eigenen Tools, das relevante Leistungskennzahlen bündelt, Entwicklungen transparent macht und eine fundierte operative Steuerung sowie klare Abstimmungen mit internen und externen Partnern ermöglicht.</p>
+          </article>
+          <article class="project">
+            <div class="project-index">03</div>
+            <h3>Aufbau und Weiterentwicklung von Geschäftsprozessen</h3>
+            <p>Konzeption und Einführung neuer Kundenservice-Prozesse – von Rollen, Übergaben und Verantwortlichkeiten bis zu Steuerungsgrößen, Qualitätsanforderungen und praktikablen Abläufen.</p>
+          </article>
+          <article class="project">
+            <div class="project-index">04</div>
+            <h3>Einführung eines Voicebots</h3>
+            <p>Ich habe die Einführung eines Voicebots für Anrufe außerhalb unserer Servicezeiten fachlich begleitet. Um zu beurteilen, wie das Angebot ankommt, werte ich unter anderem aus, wie viele Anrufende sich für ein Gespräch mit dem Voicebot entscheiden.</p>
+          </article>
+          <article class="project">
+            <div class="project-index">05</div>
+            <h3>Microsoft 365 Copilot im Arbeitsalltag</h3>
+            <p>Ich nutze Microsoft 365 Copilot selbst und bin im Unternehmen als Copilot Champion Ansprechpartner für meine Kolleginnen und Kollegen. An konkreten Aufgaben zeige ich ihnen, wie sie eine Anfrage formulieren, den nötigen Kontext mitgeben und das Ergebnis prüfen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="weg">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Mein Weg</p>
+            <h2>Nicht geradlinig. Aber mit klarer Klammer.</h2>
+          </div>
+        </div>
+        <div class="profile-copy">
+          <p class="quote">„Kundenservice besser organisieren, Prozesse verständlicher machen und neue Technologien so einsetzen, dass sie tatsächlich helfen.“</p>
+          <div class="profile-text">
+            <p>Mein beruflicher Weg ist seit mehr als 25 Jahren eng mit Kundenservice verbunden. Ich kenne ihn aus unterschiedlichen Perspektiven: aus dem operativen Tagesgeschäft, der Kundenkommunikation und Qualitätssicherung ebenso wie aus Teamführung, CRM, Business Analyse, Prozessmanagement und der Steuerung externer Servicepartner.</p>
+            <p>Dabei ging es für mich immer auch darum, Menschen zu entwickeln, Wissen im Team zu verankern und Strukturen zu schaffen, in denen guter Service verlässlich möglich wird. Diese breite Erfahrung hilft mir, nicht nur einzelne Abläufe zu betrachten, sondern das Zusammenspiel von Kundenbedürfnissen, Mitarbeitenden, Prozessen, Kennzahlen und Technologie zu verstehen.</p>
+            <p>Ich suche Aufgaben mit Gestaltungsspielraum. Entscheidend ist für mich die Möglichkeit, Verantwortung zu übernehmen, Kundenservice wirksam weiterzuentwickeln und aus guten Ideen funktionierende Lösungen zu machen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Kontakt</p>
+            <h2>Lass uns ins Gespräch kommen.</h2>
+          </div>
+          <div class="profile-text">
+            <p>Für einen Austausch zu Customer Service, Prozessmanagement, AI und Automation erreichst du mich direkt per E-Mail.</p>
+            <p><a class="button" href="mailto:peermeyerputtlitzxx@gmail.com">peermeyerputtlitzxx@gmail.com</a></p>
+            <p>Peer Meyer-Puttlitz · Hamburg</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Peer Meyer-Puttlitz · Hamburg</span>
+      <a href="mailto:peermeyerputtlitzxx@gmail.com">peermeyerputtlitzxx@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>
